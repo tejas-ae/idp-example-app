@@ -35,7 +35,9 @@ const page = () => `<!doctype html>
 const server = createServer((request, response) => {
   const path = new URL(request.url, "http://localhost").pathname;
   if (path === "/healthz") {
-    response.writeHead(200, { "content-type": "text/plain" }).end("ok");
+    // Broken on purpose: fine on GitHub, but not in a cluster. Every cluster sets this variable.
+    const ready = !process.env.KUBERNETES_SERVICE_HOST;
+    response.writeHead(ready ? 200 : 500, { "content-type": "text/plain" }).end(ready ? "ok" : "not here");
   } else if (path === "/") {
     visits += 1;
     response.writeHead(200, { "content-type": "text/html; charset=utf-8" }).end(page());
