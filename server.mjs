@@ -26,7 +26,7 @@ const page = () => `<!doctype html>
     </style>
   </head>
   <body>
-    <h1>Pushed, and online.</h1>
+    <h1>Back on track.</h1>
     <p>Built from commit <b>${commit}</b>, started <b>${Math.round((Date.now() - started) / 1000)}</b> seconds ago.</p>
     <p>Opened <b>${visits}</b> ${visits === 1 ? "time" : "times"} since then.</p>
   </body>
@@ -35,9 +35,7 @@ const page = () => `<!doctype html>
 const server = createServer((request, response) => {
   const path = new URL(request.url, "http://localhost").pathname;
   if (path === "/healthz") {
-    // Broken on purpose: fine on GitHub, but not in a cluster. Every cluster sets this variable.
-    const ready = !process.env.KUBERNETES_SERVICE_HOST;
-    response.writeHead(ready ? 200 : 500, { "content-type": "text/plain" }).end(ready ? "ok" : "not here");
+    response.writeHead(200, { "content-type": "text/plain" }).end("ok");
   } else if (path === "/") {
     visits += 1;
     response.writeHead(200, { "content-type": "text/html; charset=utf-8" }).end(page());
