@@ -45,7 +45,7 @@ const server = createServer((request, response) => {
 });
 
 // 0.0.0.0 means every address of the container. With 127.0.0.1, nobody outside could reach the app.
-server.listen(port, "0.0.0.0", () => console.log(`Listening on port ${port}`));
+server.listen(port, "127.0.0.1", () => console.log(`Listening on port ${port}`));
 
 // A new version is online when this one is asked to end. Finish open requests, then go.
 process.on("SIGTERM", () => {
