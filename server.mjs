@@ -26,7 +26,7 @@ const page = () => `<!doctype html>
     </style>
   </head>
   <body>
-    <h1>It runs.</h1>
+    <h1>Still running.</h1>
     <p>Built from commit <b>${commit}</b>, started <b>${Math.round((Date.now() - started) / 1000)}</b> seconds ago.</p>
     <p>Opened <b>${visits}</b> ${visits === 1 ? "time" : "times"} since then.</p>
   </body>
