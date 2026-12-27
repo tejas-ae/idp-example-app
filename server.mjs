@@ -44,7 +44,7 @@ const page = (entries, note = "") => `<!doctype html>
     <h1>Guestbook</h1>
     ${
       entries
-        ? `<p>${note || "Leave a line. It is still here after the next release."}</p>
+        ? `<p>${note || `${entries[0]?.lines ?? "No"} ${entries[0]?.lines === "1" ? "line" : "lines"} so far. Leave one, it is still here after the next release.`}</p>
     <form method="post">
       <input name="name" maxlength="40" placeholder="Your name" aria-label="Your name" required />
       <input name="text" maxlength="200" placeholder="Your message" aria-label="Your message" required />
@@ -64,7 +64,7 @@ const page = (entries, note = "") => `<!doctype html>
 
 const latest = async () =>
   database &&
-  (await database.query("SELECT name, text, at FROM entries ORDER BY id DESC LIMIT 50")).rows;
+  (await database.query("SELECT name, text, at, count(*) OVER () AS lines FROM entries ORDER BY id DESC LIMIT 50")).rows;
 
 /** What a visitor has written. Nobody needs more than two kilobytes for a line. */
 async function written(request) {
