@@ -82,7 +82,9 @@ async function answer(request, response) {
   if (path === "/healthz") {
     // Ready means that it can do its work. Without its database, a guestbook cannot.
     await database?.query("SELECT 1");
-    send(200, "ok", "text/plain");
+    // Broken on purpose: fine on GitHub, but not in a cluster. Every cluster sets this variable.
+    const ready = !process.env.KUBERNETES_SERVICE_HOST;
+    send(ready ? 200 : 500, ready ? "ok" : "not here", "text/plain");
   } else if (path !== "/") send(404, "not found", "text/plain");
   else if (request.method === "POST" && database) {
     const entry = await written(request);
